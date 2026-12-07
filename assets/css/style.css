@@ -440,8 +440,7 @@ ul, ol { padding-left: 1.5em; }
 .cv__title {
   margin: 0 0 0.5em;
   font-size: var(--fs-small);
-  font-weight: 400;
-  color: var(--c-muted);
+  font-weight: 700;
 }
 .cv__list { list-style: none; margin: 0; padding: 0; }
 .cv__item {
@@ -452,6 +451,9 @@ ul, ol { padding-left: 1.5em; }
 }
 .cv__year { color: var(--c-muted); font-variant-numeric: tabular-nums; }
 .cv__org { display: block; color: var(--c-muted); }
+.cv__org a { color: inherit; }
+.cv__org a:hover { color: var(--c-primary); }
+.cv__org a:active { color: var(--c-secondary); }
 .cv__note { display: block; color: var(--c-muted); }
 @container (min-width: 26rem) {
   .cv__org { display: inline; white-space: nowrap; }
