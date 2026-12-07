@@ -418,7 +418,14 @@ ul, ol { padding-left: 1.5em; }
   padding-block: clamp(24px, 6vw, 72px);
 }
 @media (min-width: 768px) {
-  .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .about {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "photo text" "cv cv";
+    align-items: start;
+  }
+  .about__photo { grid-area: photo; }
+  .about__text { grid-area: text; align-self: center; }
+  .about__cv { grid-area: cv; }
 }
 .about__photo {
   display: grid;
@@ -429,3 +436,33 @@ ul, ol { padding-left: 1.5em; }
 }
 .about__photo img { width: min(100%, 363px); }
 .about__text { max-width: 60ch; }
+
+/* Experience list (About) */
+.cv { --flow-space: 2em; container-type: inline-size; }
+.cv__title {
+  margin: 0 0 0.5em;
+  font-size: var(--fs-small);
+  font-weight: 400;
+  color: var(--c-muted);
+}
+.cv__list { list-style: none; margin: 0; padding: 0; }
+.cv__item {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  column-gap: 1em;
+  padding-block: 0.35em;
+}
+.cv__year { color: var(--c-muted); font-variant-numeric: tabular-nums; }
+.cv__org { display: block; color: var(--c-muted); }
+.cv__note { display: block; color: var(--c-muted); }
+@container (min-width: 26rem) {
+  .cv__org { display: inline; white-space: nowrap; }
+  .cv__org::before { content: "· "; }
+}
+/* Desktop: years under the photo, roles in line with the bio text */
+@media (min-width: 768px) {
+  .about__cv .cv__item {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--gap-lg);
+  }
+}
